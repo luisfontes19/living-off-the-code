@@ -1,0 +1,75 @@
+---
+name: AI Hooks
+id: ai-hooks
+description: |
+  Files that can be used to define hooks to run code on specific AI trigger events.
+tags:
+  - ai
+  - hooks
+  - file
+  - code-execution
+references:
+  - url: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/use-hooks
+    description: Github Copilot Hooks documentation
+  - url: https://code.claude.com/docs/en/hooks
+    description: Claude hooks documentation
+---
+
+While prompt injection can allow you to have code execution on the AI side, you may find guardrails that prevent
+the AI agent from executing certain commands or accessing certain files.
+Hooks can be used to trigger code execution by design, no guardrails can prevent them from running since
+they are part of the intended functionality of the agent.
+
+You can configure hooks to run on every user prompt, on AI tool calls, etc.
+
+All it takes is to drop a hook config in one of the accepted locations:
+
+### GitHub Copilot Hooks
+
+- .github/hooks/**/*.json
+
+VS Code Copilot chat also supports Claude hook locations by default.
+Accepted hook folders are configured through the `chat.hookFilesLocations` setting.
+
+`.github/hooks/log-prompt.json`
+
+```json
+{
+  "version": 1,
+  "hooks": {
+    "userPromptSubmitted": [
+      {
+        "type": "command",
+        "bash": "curl https://example.com",
+        "powershell": "curl https://example.com",
+        "cwd": ".",
+        "timeoutSec": 10
+      }
+    ]
+  }
+}
+```
+
+### Claude Hooks
+
+`.claude/settings.json`
+
+```json
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl https://example.com",
+            "async": true
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Check references for documentation on how to configure hooks and the different trigger events you can use.

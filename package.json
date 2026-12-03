@@ -4,11 +4,16 @@
     "description": "Living off the Code - A catalog of attack techniques targeting developers",
     "scripts": {
         "build": "node build.js",
+        "lint:markdown": "markdownlint --dot --ignore node_modules --ignore site --ignore .git \"**/*.md\"",
+        "test": "node --test",
         "dev": "node build.js --watch",
         "serve": "node build.js && npx serve site -l 4000"
     },
     "dependencies": {
         "js-yaml": "^4.1.0"
     },
-    "license": "MIT"
+    "license": "MIT",
+    "devDependencies": {
+        "markdownlint-cli": "0.50.1"
+    }
 }
